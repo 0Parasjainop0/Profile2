@@ -1,0 +1,542 @@
+/* ============================================
+   鬼滅 DEMON SLAYER PRELOADER
+   Katana Slash Animation Theme
+============================================ */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ============ BACKGROUND PATTERN ============ */
+.preloader-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='%23B81C3A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    animation: patternPulse 4s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+@keyframes patternPulse {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ============ BLOOD MIST ============ */
+.blood-mist {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 100% 50% at 50% 0%, rgba(184, 28, 58, 0.15), transparent),
+        radial-gradient(ellipse 80% 40% at 20% 100%, rgba(184, 28, 58, 0.1), transparent),
+        radial-gradient(ellipse 80% 40% at 80% 100%, rgba(184, 28, 58, 0.1), transparent);
+    animation: mistFloat 6s ease-in-out infinite;
+}
+
+@keyframes mistFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+/* ============ KATANA SLASHES ============ */
+.katana-slashes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.slash {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff, #B81C3A, transparent);
+    opacity: 0;
+    transform-origin: center;
+}
+
+.slash-1 {
+    top: 20%;
+    left: -100%;
+    width: 150%;
+    transform: rotate(-15deg);
+    animation: slashMove1 3s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+.slash-2 {
+    top: 50%;
+    right: -100%;
+    width: 120%;
+    transform: rotate(10deg);
+    animation: slashMove2 3s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.slash-3 {
+    bottom: 30%;
+    left: -100%;
+    width: 180%;
+    transform: rotate(-5deg);
+    animation: slashMove3 3s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+@keyframes slashMove1 {
+
+    0%,
+    100% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes slashMove2 {
+
+    0%,
+    100% {
+        right: -100%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        right: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes slashMove3 {
+
+    0%,
+    100% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* ============ MAIN CONTENT ============ */
+.preloader-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* ============ KANJI DECORATION ============ */
+.kanji-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.kanji {
+    position: absolute;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15rem;
+    font-weight: 900;
+    color: rgba(184, 28, 58, 0.03);
+    user-select: none;
+}
+
+.kanji-top {
+    top: -150px;
+    left: -100px;
+    animation: kanjiFloat 8s ease-in-out infinite;
+}
+
+.kanji-bottom {
+    bottom: -150px;
+    right: -100px;
+    animation: kanjiFloat 8s ease-in-out infinite reverse;
+}
+
+@keyframes kanjiFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(10px, -10px) rotate(3deg);
+    }
+}
+
+/* ============ LOGO ============ */
+.preloader-logo {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.logo-circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-inner {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(184, 28, 58, 0.5);
+    box-shadow:
+        0 0 30px rgba(184, 28, 58, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.logo-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(184, 28, 58, 0.8);
+    animation: kanjiPulse 2s ease-in-out infinite;
+}
+
+@keyframes kanjiPulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px rgba(184, 28, 58, 0.8);
+        transform: scale(1);
+    }
+
+    50% {
+        text-shadow: 0 0 40px rgba(184, 28, 58, 1), 0 0 60px rgba(184, 28, 58, 0.5);
+        transform: scale(1.05);
+    }
+}
+
+.logo-ring {
+    position: absolute;
+    inset: -10px;
+    border: 1px solid rgba(184, 28, 58, 0.4);
+    border-radius: 50%;
+    animation: ringRotate 8s linear infinite;
+}
+
+.logo-ring::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: #B81C3A;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #B81C3A;
+}
+
+.ring-2 {
+    inset: -25px;
+    border-color: rgba(255, 255, 255, 0.1);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+
+@keyframes ringRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============ TITLE ============ */
+.preloader-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.title-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 0.5em;
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.title-line.accent {
+    color: #B81C3A;
+    text-shadow: 0 0 30px rgba(184, 28, 58, 0.5);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 30px rgba(184, 28, 58, 0.5);
+        opacity: 1;
+    }
+
+    50% {
+        text-shadow: 0 0 50px rgba(184, 28, 58, 0.8), 0 0 80px rgba(184, 28, 58, 0.4);
+        opacity: 0.9;
+    }
+}
+
+/* ============ LOADING BAR ============ */
+.loading-section {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.loading-bar {
+    height: 4px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(184, 28, 58, 0.2);
+}
+
+.loading-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #B81C3A, #DC2626);
+    border-radius: 2px;
+    position: relative;
+    transition: width 0.3s ease-out;
+}
+
+.loading-glow {
+    position: absolute;
+    right: 0;
+    top: -5px;
+    width: 20px;
+    height: 14px;
+    background: radial-gradient(ellipse, rgba(184, 28, 58, 0.8), transparent);
+    filter: blur(3px);
+}
+
+.loading-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.loading-kanji {
+    font-family: 'Noto Serif JP', serif;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.1em;
+}
+
+.loading-percent {
+    font-family: 'Fira Code', monospace;
+    color: #B81C3A;
+    font-weight: 600;
+}
+
+/* ============ BREATHING TEXT ============ */
+.breathing-text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+.breathing-text .dot {
+    width: 4px;
+    height: 4px;
+    background: #B81C3A;
+    border-radius: 50%;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ============ CORNER DECORATIONS ============ */
+.corner-deco {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(184, 28, 58, 0.3);
+}
+
+.corner-deco.top-left {
+    top: 30px;
+    left: 30px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-deco.top-right {
+    top: 30px;
+    right: 30px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner-deco.bottom-left {
+    bottom: 30px;
+    left: 30px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner-deco.bottom-right {
+    bottom: 30px;
+    right: 30px;
+    border-left: none;
+    border-top: none;
+}
+
+/* ============ FINAL SLASH REVEAL ============ */
+.final-slash {
+    position: absolute;
+    inset: 0;
+    background: #050505;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 100;
+}
+
+.preloader.slash .final-slash {
+    animation: finalSlash 0.8s ease-in forwards;
+}
+
+.preloader.slash::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 200%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffffff, #B81C3A, transparent);
+    z-index: 101;
+    animation: slashAcross 0.5s ease-out forwards;
+}
+
+@keyframes slashAcross {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes finalSlash {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        opacity: 1;
+    }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .title-line {
+        font-size: 1.75rem;
+        letter-spacing: 0.3em;
+    }
+
+    .loading-section {
+        width: 250px;
+    }
+
+    .kanji {
+        font-size: 10rem;
+    }
+
+    .corner-deco {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-line {
+        font-size: 1.25rem;
+    }
+
+    .loading-section {
+        width: 200px;
+    }
+
+    .breathing-text {
+        font-size: 0.7rem;
+    }
+}

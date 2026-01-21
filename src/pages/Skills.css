@@ -1,0 +1,232 @@
+/* ============================================
+   鬼滅 DEMON SLAYER SKILLS PAGE
+============================================ */
+
+.skills-page {
+    padding-top: 100px;
+}
+
+/* ============ HERO ============ */
+.skills-hero {
+    padding: 4rem 0 2rem;
+}
+
+.skills-hero .hero-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.skills-hero .title-jp {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    color: rgba(184, 28, 58, 0.5);
+    letter-spacing: 0.5em;
+    margin-bottom: 0.5rem;
+}
+
+.hero-desc {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+}
+
+/* ============ FORMS GRID ============ */
+.forms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.form-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.form-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184, 28, 58, 0.3);
+    box-shadow: 0 15px 40px rgba(184, 28, 58, 0.1);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-icon {
+    font-size: 2rem;
+}
+
+.form-titles {
+    flex: 1;
+}
+
+.form-name-jp {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.8rem;
+    color: rgba(184, 28, 58, 0.5);
+    margin-bottom: 0.1rem;
+}
+
+.form-card h3 {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.form-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill-name {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.skill-level {
+    font-size: 0.8rem;
+    color: #B81C3A;
+    font-weight: 600;
+}
+
+.skill-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #B81C3A, #DC2626);
+    border-radius: 3px;
+    position: relative;
+    transition: width 1s ease;
+}
+
+.skill-glow {
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, rgba(184, 28, 58, 0.8), transparent);
+    border-radius: 50%;
+}
+
+/* ============ TOOLS SECTION ============ */
+.tools-section {
+    padding-top: 2rem;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184, 28, 58, 0.3);
+}
+
+.tool-icon {
+    font-size: 2rem;
+}
+
+.tool-name {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============ QUOTE SECTION ============ */
+.quote-section {
+    padding-bottom: 4rem;
+}
+
+.quote-card {
+    padding: 4rem 2rem;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.quote-kanji {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #B81C3A;
+    text-shadow: 0 0 40px rgba(184, 28, 58, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.quote-translation {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.quote-desc {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1200px) {
+    .forms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .forms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quote-kanji {
+        font-size: 3rem;
+    }
+}

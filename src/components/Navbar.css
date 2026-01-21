@@ -1,0 +1,460 @@
+/* ============================================
+   鬼滅 DEMON SLAYER NAVBAR
+   Japanese Ink Brush Style
+============================================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.scrolled {
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(184, 28, 58, 0.2);
+    padding: 0.75rem 0;
+}
+
+/* Blood line at top */
+.navbar-blood-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #B81C3A, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.navbar.scrolled .navbar-blood-line {
+    opacity: 1;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* ============ LOGO ============ */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.logo-icon-wrapper {
+    position: relative;
+    width: 45px;
+    height: 45px;
+}
+
+.logo-icon {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(184, 28, 58, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.logo-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(184, 28, 58, 0.8);
+}
+
+.logo-ring {
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(184, 28, 58, 0.3);
+    border-radius: 50%;
+    animation: logoRingSpin 10s linear infinite;
+}
+
+.logo-ring::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #B81C3A;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #B81C3A;
+}
+
+@keyframes logoRingSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.logo-text.accent {
+    color: #B81C3A;
+    text-shadow: 0 0 15px rgba(184, 28, 58, 0.5);
+}
+
+/* ============ NAV LINKS ============ */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.nav-link-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.7rem;
+    color: rgba(184, 28, 58, 0.5);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.nav-link-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.nav-link-slash {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #B81C3A, transparent);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+}
+
+.nav-link:hover .nav-link-kanji {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-link:hover .nav-link-slash {
+    width: 80%;
+}
+
+.nav-link.active {
+    color: #B81C3A;
+}
+
+.nav-link.active .nav-link-kanji {
+    opacity: 1;
+    transform: translateY(0);
+    color: #B81C3A;
+}
+
+.nav-link.active .nav-link-slash {
+    width: 100%;
+}
+
+/* ============ NAV ACTIONS ============ */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    background: linear-gradient(135deg, rgba(184, 28, 58, 0.2), rgba(184, 28, 58, 0.1));
+    border: 1px solid rgba(184, 28, 58, 0.4);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.nav-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.nav-cta:hover::before {
+    left: 100%;
+}
+
+.nav-cta:hover {
+    background: linear-gradient(135deg, rgba(184, 28, 58, 0.4), rgba(184, 28, 58, 0.2));
+    border-color: #B81C3A;
+    box-shadow: 0 0 20px rgba(184, 28, 58, 0.3);
+    transform: translateY(-2px);
+}
+
+.cta-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    color: #B81C3A;
+}
+
+.cta-text {
+    display: block;
+}
+
+.nav-cta svg {
+    width: 16px;
+    height: 16px;
+    stroke: #B81C3A;
+}
+
+/* ============ MOBILE MENU BUTTON ============ */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.mobile-menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+    background: #B81C3A;
+}
+
+.mobile-menu-btn.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.mobile-menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+    background: #B81C3A;
+}
+
+/* ============ MOBILE MENU ============ */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='%23B81C3A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+.mobile-menu-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 2rem;
+    gap: 1rem;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.mobile-menu.open .mobile-nav-link {
+    opacity: 1;
+    transform: translateY(0);
+    animation: mobileSlideIn 0.4s ease forwards;
+}
+
+@keyframes mobileSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-link-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    color: #B81C3A;
+    width: 40px;
+    text-align: center;
+}
+
+.mobile-link-text {
+    flex: 1;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.mobile-nav-link svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+    background: rgba(184, 28, 58, 0.1);
+    border-color: rgba(184, 28, 58, 0.3);
+    color: #ffffff;
+}
+
+.mobile-nav-link:hover svg {
+    opacity: 1;
+    transform: translateX(0);
+    stroke: #B81C3A;
+}
+
+.mobile-nav-link.active {
+    background: rgba(184, 28, 58, 0.15);
+    border-color: rgba(184, 28, 58, 0.4);
+    color: #B81C3A;
+}
+
+.mobile-menu-footer {
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.mobile-cta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.mobile-cta .cta-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-text-wrapper {
+        display: none;
+    }
+
+    .navbar-inner {
+        padding: 0 1rem;
+    }
+}

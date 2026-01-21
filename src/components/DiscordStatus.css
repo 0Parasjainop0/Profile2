@@ -1,0 +1,421 @@
+.discord-status-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Banner */
+.discord-banner {
+    height: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.discord-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discord-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg-primary) 0%, transparent 100%);
+}
+
+/* Content */
+.discord-content {
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.discord-banner+.discord-content {
+    margin-top: -50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Avatar */
+.discord-avatar-wrapper {
+    flex-shrink: 0;
+}
+
+.discord-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: relative;
+    background: var(--bg-primary);
+    padding: 4px;
+}
+
+.discord-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Status Indicator */
+.status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 4px solid var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-indicator.status-dnd {
+    background: #ef4444 !important;
+}
+
+.dnd-line {
+    width: 10px;
+    height: 3px;
+    background: var(--bg-primary);
+    border-radius: 2px;
+}
+
+.status-indicator.status-idle::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--bg-primary);
+    border-radius: 50%;
+    top: 2px;
+    right: 2px;
+}
+
+/* User Info */
+.discord-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.discord-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+    color: var(--text-primary);
+}
+
+.discord-username {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+/* Status Badge */
+.discord-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Custom Status */
+.discord-custom-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--glass-bg);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.custom-emoji {
+    font-size: 1rem;
+}
+
+.custom-emoji img {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+/* Activity Section */
+.discord-activity {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border-color);
+}
+
+.activity-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.activity-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotify-badge {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    background: #1DB954;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-primary);
+}
+
+.spotify-badge svg {
+    width: 12px;
+    height: 12px;
+    color: white;
+}
+
+.streaming-icon,
+.game-icon {
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.streaming-icon {
+    background: linear-gradient(135deg, #9146FF 0%, #6441A5 100%);
+}
+
+.streaming-icon svg,
+.game-icon svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+.game-icon svg {
+    color: var(--accent);
+}
+
+.activity-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.activity-type {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+}
+
+.activity-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity-details {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Spotify specific */
+.activity-item.spotify .activity-type {
+    color: #1DB954;
+}
+
+/* Streaming specific */
+.activity-item.streaming .activity-type {
+    color: #9146FF;
+}
+
+/* Skeleton Loading */
+.discord-skeleton {
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+}
+
+.skeleton-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--glass-bg) 0%, var(--glass-bg-hover) 50%, var(--glass-bg) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.skeleton-info {
+    flex: 1;
+}
+
+.skeleton-name {
+    height: 24px;
+    width: 150px;
+    background: var(--glass-bg);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    animation: shimmer 1.5s infinite;
+    background-size: 200% 100%;
+}
+
+.skeleton-status {
+    height: 30px;
+    width: 100px;
+    background: var(--glass-bg);
+    border-radius: 50px;
+    animation: shimmer 1.5s infinite;
+    animation-delay: 0.2s;
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Placeholder */
+.discord-placeholder {
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+}
+
+/* Compact Mode */
+.discord-status-card.compact {
+    padding: 0;
+}
+
+.discord-status-card.compact .discord-content {
+    padding: 1rem;
+}
+
+.discord-status-card.compact .discord-avatar {
+    width: 50px;
+    height: 50px;
+}
+
+.discord-status-card.compact .status-indicator {
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+}
+
+.discord-status-card.compact .dnd-line {
+    width: 6px;
+    height: 2px;
+}
+
+.discord-status-card.compact .discord-name {
+    font-size: 1rem;
+}
+
+.discord-status-card.compact .discord-username {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.discord-status-card.compact .discord-status-badge {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+}
+
+.discord-status-card.compact .discord-activity {
+    padding: 0 1rem 1rem;
+}
+
+.discord-status-card.compact .activity-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.discord-status-card.compact .activity-name {
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .discord-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .discord-status-badge {
+        margin: 0 auto;
+    }
+
+    .discord-custom-status {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,790 @@
+/* ============================================
+   鬼滅 DEMON SLAYER DESIGN SYSTEM
+   Black & White + Blood Red Anime Theme
+============================================ */
+
+/* Import Japanese-inspired Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+/* ============ ROOT VARIABLES ============ */
+:root {
+  /* Demon Slayer Color Palette - Black, White, Blood Red */
+  --blood-50: #fef2f2;
+  --blood-100: #fee2e2;
+  --blood-200: #fecaca;
+  --blood-300: #fca5a5;
+  --blood-400: #f87171;
+  --blood-500: #ef4444;
+  --blood-600: #B81C3A;
+  --blood-700: #991b1b;
+  --blood-800: #7f1d1d;
+  --blood-900: #450a0a;
+
+  /* Main Accent - Blood Red */
+  --accent: #B81C3A;
+  --accent-light: #DC2626;
+  --accent-dark: #991b1b;
+  --accent-soft: rgba(184, 28, 58, 0.15);
+  --accent-glow: rgba(184, 28, 58, 0.5);
+  --accent-intense: rgba(184, 28, 58, 0.8);
+
+  /* Monochrome Palette */
+  --pure-black: #000000;
+  --ink-black: #0a0a0a;
+  --charcoal: #1a1a1a;
+  --graphite: #2a2a2a;
+  --ash: #3a3a3a;
+  --smoke: #666666;
+  --silver: #999999;
+  --cloud: #cccccc;
+  --snow: #f5f5f5;
+  --pure-white: #ffffff;
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(135deg, #B81C3A 0%, #DC2626 50%, #991b1b 100%);
+  --gradient-blood: linear-gradient(135deg, #450a0a 0%, #B81C3A 50%, #DC2626 100%);
+  --gradient-ink: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+  --gradient-slash: linear-gradient(90deg, transparent 0%, #B81C3A 50%, transparent 100%);
+  --gradient-katana: linear-gradient(180deg, #ffffff 0%, #cccccc 50%, #999999 100%);
+
+  /* Typography - Japanese Inspired */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-japanese: 'Noto Serif JP', serif;
+  --font-mono: 'Fira Code', 'Consolas', monospace;
+
+  /* Transitions */
+  --transition-instant: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-slash: 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Bezier Curves */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --ease-katana: cubic-bezier(0.7, 0, 0.3, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 60px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 40px var(--accent-glow);
+  --shadow-blood: 0 0 20px var(--accent), 0 0 40px var(--accent-glow), 0 0 60px rgba(184, 28, 58, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ============ DARK THEME (DEMON SLAYER - DEFAULT) ============ */
+[data-theme="dark"] {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  --bg-elevated: #1a1a1a;
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --text-ghost: rgba(255, 255, 255, 0.25);
+
+  /* Dark Glassmorphism - Ink Style */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-bg-active: rgba(255, 255, 255, 0.08);
+  --glass-border-color: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(184, 28, 58, 0.3);
+  --glass-glow: rgba(184, 28, 58, 0.1);
+}
+
+/* ============ GLOBAL RESET & BASE ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============ DEMON SLAYER BACKGROUND ============ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    /* Subtle blood mist */
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(184, 28, 58, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(184, 28, 58, 0.05), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(184, 28, 58, 0.05), transparent),
+    /* Ink wash texture */
+    linear-gradient(180deg, #050505 0%, #0a0a0a 50%, #050505 100%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Japanese pattern overlay (Seigaiha waves) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='0' cy='50' r='40' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3Ccircle cx='100' cy='50' r='40' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3Ccircle cx='50' cy='100' r='40' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3Ccircle cx='50' cy='0' r='40' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.3;
+  animation: patternFloat 60s linear infinite;
+}
+
+@keyframes patternFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+/* Japanese Text Style */
+.japanese-text {
+  font-family: var(--font-japanese);
+  font-weight: 600;
+}
+
+/* ============ GRADIENT TEXT ============ */
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blood {
+  background: var(--gradient-blood);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: bloodPulse 4s ease infinite;
+}
+
+@keyframes bloodPulse {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============ DEMON SLAYER GLASSMORPHISM ============ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-medium);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(184, 28, 58, 0.15);
+}
+
+/* Premium Glass with blood glow border */
+.glass-premium {
+  background: var(--glass-bg);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-radius: var(--radius-lg);
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-premium::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent), #ffffff, var(--accent));
+  background-size: 300% 300%;
+  animation: borderBlood 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.3;
+  transition: opacity var(--transition-medium);
+}
+
+.glass-premium:hover::before {
+  opacity: 0.8;
+}
+
+@keyframes borderBlood {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Blood glow effect */
+.blood-glow {
+  box-shadow:
+    0 0 5px var(--accent),
+    0 0 10px var(--accent-glow),
+    0 0 20px rgba(184, 28, 58, 0.3),
+    0 0 40px rgba(184, 28, 58, 0.2);
+}
+
+/* ============ KATANA SLASH ANIMATION ============ */
+@keyframes katanaSlash {
+  0% {
+    transform: translateX(-100%) rotate(-45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+.slash-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.slash-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  transform: translateX(-100%) rotate(-45deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slash-effect:hover::after {
+  animation: katanaSlash 0.6s var(--ease-katana);
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn-primary {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-blood);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Katana slash button shine */
+.btn-slash::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 55%);
+  transform: translateX(-100%);
+  transition: none;
+}
+
+.btn-slash:hover::after {
+  animation: shine 0.5s var(--ease-katana);
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ============ LAYOUT ============ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ============ ANIMATIONS ============ */
+.animate-fadeIn {
+  animation: fadeIn 0.8s var(--ease-out-expo) forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s var(--ease-out-expo) forwards;
+  opacity: 0;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 0.8s var(--ease-out-expo) forwards;
+  opacity: 0;
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.8s var(--ease-out-expo) forwards;
+  opacity: 0;
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight 0.8s var(--ease-out-expo) forwards;
+  opacity: 0;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.6s var(--transition-spring) forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-blood-pulse {
+  animation: bloodGlow 2s ease-in-out infinite;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(-2deg);
+  }
+}
+
+@keyframes bloodGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--accent-glow), 0 0 60px rgba(184, 28, 58, 0.3);
+  }
+}
+
+/* ============ HOVER EFFECTS ============ */
+.hover-lift {
+  transition: transform var(--transition-medium);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+}
+
+.hover-glow {
+  transition: all var(--transition-medium);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.hover-border-glow {
+  transition: all var(--transition-medium);
+}
+
+.hover-border-glow:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-soft);
+}
+
+/* ============ SECTION HEADERS ============ */
+.section-tag {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(184, 28, 58, 0.3);
+}
+
+.page-tag {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+/* ============ JAPANESE DECORATIVE ELEMENTS ============ */
+.japanese-border {
+  position: relative;
+}
+
+.japanese-border::before,
+.japanese-border::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  opacity: 0.5;
+}
+
+.japanese-border::before {
+  top: -10px;
+  left: -10px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.japanese-border::after {
+  bottom: -10px;
+  right: -10px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Checkered Pattern (Tanjiro inspired) */
+.checkered-pattern {
+  background: repeating-conic-gradient(
+    var(--charcoal) 0% 25%,
+    var(--ink-black) 25% 50%
+  ) 50% / 20px 20px;
+}
+
+/* Blood Drip Effect */
+.blood-drip {
+  position: relative;
+}
+
+.blood-drip::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  transition: height 0.5s ease;
+}
+
+.blood-drip:hover::after {
+  height: 20px;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* ============ SELECTION ============ */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1200px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section {
+    padding: 4rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 3rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============ UTILITY CLASSES ============ */
+.relative {
+  position: relative;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background: var(--accent);
+}

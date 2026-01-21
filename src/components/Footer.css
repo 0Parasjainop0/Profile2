@@ -1,0 +1,326 @@
+/* ============================================
+   鬼滅 DEMON SLAYER FOOTER
+   Japanese Wave Pattern Design
+============================================ */
+
+.footer {
+    position: relative;
+    background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 5, 0.95) 10%);
+    padding: 4rem 0 2rem;
+    margin-top: 4rem;
+    overflow: hidden;
+}
+
+/* Wave border at top */
+.footer-wave-border {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    overflow: hidden;
+}
+
+.footer-wave-border svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Japanese pattern background */
+.footer-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='35' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3Ccircle cx='40' cy='40' r='25' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3Ccircle cx='40' cy='40' r='15' fill='none' stroke='%23B81C3A' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============ BRAND SECTION ============ */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-logo-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(184, 28, 58, 0.4);
+}
+
+.footer-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(184, 28, 58, 0.8);
+}
+
+.footer-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.brand-name.accent {
+    color: #B81C3A;
+}
+
+.footer-description {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+.footer-kanji-decoration {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.footer-kanji-decoration span {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    color: rgba(184, 28, 58, 0.3);
+    transition: all 0.3s ease;
+}
+
+.footer-kanji-decoration span:hover {
+    color: #B81C3A;
+    text-shadow: 0 0 15px rgba(184, 28, 58, 0.5);
+    transform: scale(1.1);
+}
+
+/* ============ NAVIGATION ============ */
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.heading-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.25rem;
+    color: #B81C3A;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.link-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.85rem;
+    color: rgba(184, 28, 58, 0.4);
+    transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.footer-link:hover .link-kanji {
+    color: #B81C3A;
+}
+
+/* ============ SOCIAL ============ */
+.footer-social-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-social-links {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.social-link {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.social-link svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-link:hover {
+    background: rgba(184, 28, 58, 0.15);
+    border-color: rgba(184, 28, 58, 0.4);
+    color: #B81C3A;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(184, 28, 58, 0.2);
+}
+
+/* ============ BOTTOM BAR ============ */
+.footer-bottom {
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(184, 28, 58, 0.3), transparent);
+}
+
+.divider-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.25rem;
+    color: rgba(184, 28, 58, 0.5);
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.copyright .accent {
+    color: #B81C3A;
+}
+
+.footer-quote {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============ CORNER DECORATIONS ============ */
+.footer-corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(184, 28, 58, 0.2);
+}
+
+.footer-corner.top-left {
+    top: 60px;
+    left: 30px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.footer-corner.top-right {
+    top: 60px;
+    right: 30px;
+    border-left: none;
+    border-bottom: none;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .footer-corner {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        padding: 3rem 0 1.5rem;
+    }
+
+    .footer-kanji-decoration span {
+        font-size: 1.25rem;
+    }
+}
